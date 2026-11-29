@@ -29,7 +29,7 @@
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   var NAMES = { membrane: 'cell membrane', wall: 'cell wall', nucleus: 'nucleus', cytoplasm: 'cytoplasm', mitochondria: 'mitochondria',
     ribosomes: 'ribosomes', chloroplast: 'chloroplasts', vacuole: 'large permanent vacuole', dna: 'circular DNA', plasmid: 'plasmids' };
-  /* each part of the three drawings, by its colour there (the cytoplasm's shape also carries the membrane, as its edge) */
+  /* each part of the three drawings, by its colour there (the bright file's: css/cells.css gives each its bright or dark --cd-* colour; the cytoplasm's shape also carries the membrane, as its edge) */
   var ROLE = [['rect[fill="#fea"]', 'capsule'], ['rect[fill="#fc0"]', 'wall'], ['[fill="#eff9f9"]', 'cyto'], ['[fill="#d88ebf"]', 'mitochondria'],
     ['[fill="#5fd38d"]', 'chloroplast'], ['[fill="#1c818a"]', 'nucleus'], ['[fill="#cfe2c6"]', 'vacuole'], ['.ribosomes', 'ribosomes'],
     ['[stroke="#2ad4ff"]', 'dna'], ['[fill="#ff2a2a"]', 'plasmid'], ['[stroke="#6c5700"]', 'flagellum']];
@@ -59,7 +59,8 @@
       var svg = el('svg', { viewBox: c.box.join(' '), class: 'cmp__svg', role: 'img', 'aria-label': 'A drawing of ' + c.name, preserveAspectRatio: 'xMidYMax meet' });
       var g = el('g', { class: 'cmp__draw' }, svg);
       /* the drawing itself, read in so its parts can be lit; until it arrives (or if it cannot), the picture */
-      var pic = el('image', { href: 'assets/photos/' + c.svg, x: c.vb[0], y: c.vb[1], width: c.vb[2], height: c.vb[3] }, g);
+      var pic = el('image', { x: c.vb[0], y: c.vb[1], width: c.vb[2], height: c.vb[3] }, g);
+      global.CellDrawn.put(pic, c.svg);
       if (global.fetch && global.DOMParser) {
         global.fetch('assets/photos/' + c.svg).then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); }).then(function (txt) {
           var doc = new global.DOMParser().parseFromString(txt, 'image/svg+xml'), src = doc.documentElement;
@@ -90,7 +91,7 @@
       var grid = h('div', 'cmp__sgrid');
       spec.sizes.forEach(function (s) {
         var cell = h('div', 'cmp__scell');
-        var im = new Image(); im.src = 'assets/photos/' + s.img; im.alt = s.alt || s.name; im.className = 'cmp__simg';
+        var im = new Image(); global.CellDrawn.put(im, s.img); im.alt = s.alt || s.name; im.className = 'cmp__simg';
         im.style.width = (s.um / maxUm * 100) + '%';
         cell.appendChild(im);
         grid.appendChild(cell);

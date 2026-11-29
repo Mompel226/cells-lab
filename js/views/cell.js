@@ -37,6 +37,23 @@
   var PIC = { mitochondria: 'mitochondrion' };
   /* the parts beyond 0610: on a phone too narrow for every name, these are left out first (CircLearn.labels) */
   var BEYOND = { capsule: 1, flagellum: 1 };
+  /* a drawing has a dark twin (cell-plant-dark.svg, made at each build by ../cells-lab-source/dark-drawings.mjs): the page's own
+     color-scheme says which is shown, and a press of Bright or Dark changes it in place (Daniel, 29 Nov 2026). The photographs,
+     and the bacterium of True sizes (a dot), have none. */
+  var TWIN = /^(cell-(animal|plant|bacterium)|size-(animal|plant))\.svg$/;
+  var CellDrawn = {
+    src: function (file) {
+      return 'assets/photos/' + (TWIN.test(file) && /dark/.test(global.getComputedStyle(document.documentElement).colorScheme) ? file.replace(/\.svg$/, '-dark.svg') : file);
+    },
+    put: function (img, file) {
+      if (TWIN.test(file)) img.setAttribute('data-drawn', file); else img.removeAttribute('data-drawn');
+      img.setAttribute(img.tagName.toLowerCase() === 'img' ? 'src' : 'href', CellDrawn.src(file));
+    }
+  };
+  function themed() { Array.prototype.forEach.call(document.querySelectorAll('[data-drawn]'), function (x) { CellDrawn.put(x, x.getAttribute('data-drawn')); }); }
+  if (global.MutationObserver) new MutationObserver(themed).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (global.matchMedia) { var mq = global.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', themed); }
+  global.CellDrawn = CellDrawn;
   function labelOf(m, p) { return (m.names && m.names[p]) || PIC[p] || NAMES[p] || p; }
   /* the longest line of a label once it wraps at W letters, the way CircLearn.labels wraps it */
   function lineMax(text, W) {
@@ -71,8 +88,9 @@
          the rest of the photograph shows in the label margins and above and below the crop (8 Oct 2026 review) */
       var clip = el('clipPath', { id: uid + 'c' + k }, defs);
       var clipR = el('rect', { x: m.x0 || 0, y: m.y0 || 0, width: m.w, height: m.h }, clip);
-      var img = el('image', { href: 'assets/photos/' + (m.svg || m.img), x: 0, y: 0, width: m.iw || m.w, height: m.ih || m.h, preserveAspectRatio: 'none',
+      var img = el('image', { x: 0, y: 0, width: m.iw || m.w, height: m.ih || m.h, preserveAspectRatio: 'none',
         'clip-path': 'url(#' + uid + 'c' + k + ')' }, svg);
+      CellDrawn.put(img, m.svg || m.img);
       var veil = el('rect', { x: m.x0 || 0, y: m.y0 || 0, width: m.w, height: m.h, class: 'cellv__veil', mask: 'url(#' + uid + 'm' + k + ')' }, svg);
       var labG = el('g', {}, svg);
       svg.style.display = k === 0 ? '' : 'none';
@@ -86,7 +104,7 @@
       if (M.cur === want) return;
       M.cur = want;
       var m = want, box = { x: m.x0 || 0, y: m.y0 || 0, width: m.w, height: m.h };
-      M.img.setAttribute('href', 'assets/photos/' + (m.svg || m.img));
+      CellDrawn.put(M.img, m.svg || m.img);
       M.img.setAttribute('width', m.iw || m.w); M.img.setAttribute('height', m.ih || m.h);
       [M.clipR, M.mask, M.maskR, M.veil].forEach(function (e) { Object.keys(box).forEach(function (a) { e.setAttribute(a, box[a]); }); });
       M.blur.setAttribute('stdDeviation', String(Math.max(m.w, m.h) / 40));
@@ -272,6 +290,6 @@
   global.CircLearn.diagram('cell', function (v) {
     var d = DRAWN[v], c = CROP[v]; if (!d) return '';
     return '<svg class="hs__fig" viewBox="' + c.join(' ') + '" role="img" aria-label="A drawing of ' + (v === 'animal' ? 'an animal cell' : v === 'plant' ? 'a plant cell' : 'a bacterium') + '">' +
-      '<image href="assets/photos/cell-' + v + '.svg" x="0" y="0" width="' + d[0] + '" height="' + d[1] + '"/></svg>';
+      '<image data-drawn="cell-' + v + '.svg" href="' + CellDrawn.src('cell-' + v + '.svg') + '" x="0" y="0" width="' + d[0] + '" height="' + d[1] + '"/></svg>';
   });
 })(window);

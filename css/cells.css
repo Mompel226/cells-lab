@@ -11,9 +11,10 @@
   --ruler-body:rgba(240,248,255,.62); --ruler-edge:rgba(14,20,27,.55); --ruler-ink:#0E141B; --ruler-span:#C026D3;
   /* --ruler-span marks a picture (same in both versions); --ruler-um is the µm numbers ON the ruler's own body, --ruler-unit the µm label under it */
   --ruler-um:var(--ruler-span); --ruler-unit:var(--ruler-span);
+  --cd-cyto:#eff9f9; --cd-nuc:#1c818a; --cd-mito:#d88ebf; --cd-vac:#cfe2c6; --cd-cap:#fea; --cd-rib:#6a46a8; --cd-fla:#6c5700; --cd-edge:#08a; --cd-ghost:#f5f7f8; --cd-ghost-wall:#e3e7ea; --cd-ghost-line:#c5ccd2; --cd-cytolit:#bfe6ef; --cd-memlit:#0F6B57;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ruler-span:#C026D3; --ruler-um:#5B0E66; --ruler-unit:#E879F9; --lev-dim:rgba(0,0,0,.34); } }
-:root[data-theme="dark"]{ --ruler-span:#C026D3; --ruler-um:#5B0E66; --ruler-unit:#E879F9; --lev-dim:rgba(0,0,0,.34); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ruler-span:#C026D3; --ruler-um:#5B0E66; --ruler-unit:#E879F9; --cd-cyto:#1D3D49; --cd-nuc:#2FA9B4; --cd-mito:#E59BCB; --cd-vac:#31553F; --cd-cap:#8A7A3A; --cd-rib:#B79CF2; --cd-fla:#C7A64A; --cd-edge:#34B6D3; --cd-ghost:#22313D; --cd-ghost-wall:#2A3945; --cd-ghost-line:#4A5C6A; --cd-cytolit:#1F6273; --cd-memlit:#3CC7A8; --lev-dim:rgba(0,0,0,.34); } }
+:root[data-theme="dark"]{ --ruler-span:#C026D3; --ruler-um:#5B0E66; --ruler-unit:#E879F9; --cd-cyto:#1D3D49; --cd-nuc:#2FA9B4; --cd-mito:#E59BCB; --cd-vac:#31553F; --cd-cap:#8A7A3A; --cd-rib:#B79CF2; --cd-fla:#C7A64A; --cd-edge:#34B6D3; --cd-ghost:#22313D; --cd-ghost-wall:#2A3945; --cd-ghost-line:#4A5C6A; --cd-cytolit:#1F6273; --cd-memlit:#3CC7A8; --lev-dim:rgba(0,0,0,.34); }
 
 /* ---------- the header: the shelf's own colours, never the other labs' green ---------- */
 .hdr{background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:1px solid var(--hdr-line);box-shadow:none}
@@ -354,14 +355,24 @@ svg .lb__lead,svg .lb__halo{vector-effect:non-scaling-stroke}
 .cmp__cell{margin:0;display:flex;flex-direction:column;min-height:0;transition:opacity .25s}
 .cmp__cell.is-none .cmp__name{color:var(--col-soft)}
 /* a chosen part keeps its own colours in every cell that has it; everything else greys, so the wall and the membrane
-   (two different lines) light differently. The drawings are paper: their colours are fixed, never theme tokens. */
+   (two different lines) light differently. The bright colours are the drawings' own; the dark ones (--cd-*) also
+   make each drawing's dark twin, assets/photos/cell-*-dark.svg (cells-lab-source/dark-drawings.mjs, at each build; Daniel,
+   29 Nov 2026: a drawing on white was a glaring panel in the dark version). */
+.cmp__svg [data-p="cyto"]{fill:var(--cd-cyto)}
+.cmp__svg [data-p="nucleus"]{fill:var(--cd-nuc)}
+.cmp__svg [data-p="mitochondria"]{fill:var(--cd-mito)}
+.cmp__svg [data-p="vacuole"]{fill:var(--cd-vac)}
+.cmp__svg [data-p="capsule"]{fill:var(--cd-cap)}
+.cmp__svg [data-p="ribosomes"]{fill:var(--cd-rib)}
+.cmp__svg [data-p="flagellum"]{stroke:var(--cd-fla)}
+.cmp__svg [data-p="cyto"][stroke="#08a"]{stroke:var(--cd-edge)}
 .cmp__svg [data-p]{transition:opacity .25s,fill .25s,stroke .25s,stroke-width .25s}
 .cmp__svg[data-lit] [data-p]{opacity:.16}
-.cmp__svg[data-lit] [data-p="wall"],.cmp__svg[data-lit] [data-p="capsule"]{opacity:1;fill:#e3e7ea;stroke:#c5ccd2}
-.cmp__svg[data-lit] [data-p="cyto"]{opacity:1;fill:#f5f7f8;stroke:#c5ccd2}
+.cmp__svg[data-lit] [data-p="wall"],.cmp__svg[data-lit] [data-p="capsule"]{opacity:1;fill:var(--cd-ghost-wall);stroke:var(--cd-ghost-line)}
+.cmp__svg[data-lit] [data-p="cyto"]{opacity:1;fill:var(--cd-ghost);stroke:var(--cd-ghost-line)}
 .cmp__svg[data-lit="wall"] [data-p="wall"]{fill:#ffcc00;stroke:#a88400}
-.cmp__svg[data-lit="membrane"] [data-p="cyto"]{stroke:#0F6B57;stroke-width:9px}
-.cmp__svg[data-lit="cytoplasm"] [data-p="cyto"]{fill:#bfe6ef;stroke:#c5ccd2}
+.cmp__svg[data-lit="membrane"] [data-p="cyto"]{stroke:var(--cd-memlit);stroke-width:9px}
+.cmp__svg[data-lit="cytoplasm"] [data-p="cyto"]{fill:var(--cd-cytolit);stroke:var(--cd-ghost-line)}
 .cmp__svg[data-lit="nucleus"] [data-p="nucleus"],.cmp__svg[data-lit="mitochondria"] [data-p="mitochondria"],
 .cmp__svg[data-lit="ribosomes"] [data-p="ribosomes"],.cmp__svg[data-lit="chloroplast"] [data-p="chloroplast"],
 .cmp__svg[data-lit="vacuole"] [data-p="vacuole"],.cmp__svg[data-lit="dna"] [data-p="dna"],
