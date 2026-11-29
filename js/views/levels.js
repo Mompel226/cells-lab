@@ -31,7 +31,7 @@
 
   function make(spec, ctx) {
     var root = h('div', 'lev');
-    var bar = h('div', 'vbar lev__who');
+    var bar = h('div', 'vbar lev__whobar');
     bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Which organism');
     var main = h('div', 'lev__main');
     var ladder = h('ol', 'lev__ladder');
@@ -47,7 +47,10 @@
     frame.appendChild(svg);
     /* the levels, one joined row of steps after a short instruction, so it is plain that each one can be pressed (Daniel,
        28 Nov 2026: "make it very obvious for the students that they can click that") */
-    var lrow = h('div', 'lev__lrow'); lrow.appendChild(h('span', 'lev__hint', 'Press a level:')); lrow.appendChild(ladder);
+    var lrow = h('div', 'lev__lrow'); lrow.appendChild(ladder);
+    /* the levels: keys too, after "Press a level:", which steps aside like "Change the picture:" when the row cannot hold it
+       (the picture's buttons, the same in every lab: labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B) */
+    if (global.PicButtons) global.PicButtons.mark(lrow, { words: 'Press a level:' });
     main.appendChild(lrow); main.appendChild(frame);
     var nav = h('div', 'lev__nav');
     var outB = h('button', 'vbtn lev__out', '◂ Zoom out'); outB.type = 'button';
@@ -65,12 +68,14 @@
     };
     var SUB = { woman: 'the human body', plant: 'a cucumber plant' };
     var ladBtns = spec.ladders.map(function (lad, j) {
-      var b = h('button', 'cellv__mode', (SIGN[lad.id] || '') + '<span class="lev__wt"><span>' + lad.name + '</span>' +
+      var b = h('button', 'cellv__mode lev__wb', (SIGN[lad.id] || '') + '<span class="lev__wt"><span>' + lad.name + '</span>' +
         (SUB[lad.id] ? '<span class="lev__ws">' + SUB[lad.id] + '</span>' : '') + '</span>'); b.type = 'button';
       b.addEventListener('click', function () { L = j; k = 0; paint(); });
       bar.appendChild(b);
       return b;
     });
+    /* the picture's buttons, clearly buttons, the same in every lab (labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B) */
+    if (global.PicButtons) global.PicButtons.mark(bar);
     function steps() { return spec.ladders[L].steps; }
     function paint(fromPick) {
       var st = steps()[k], all = steps();

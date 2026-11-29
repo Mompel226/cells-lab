@@ -168,6 +168,8 @@
       bar.appendChild(b);
       return b;
     });
+    /* the picture's buttons, clearly buttons, the same in every lab (labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B): its own word "Drawing" stays, and no tick ("D ✓" already carries one) */
+    if (global.PicButtons) global.PicButtons.mark(bar, { ask: false, tick: false });
     var paper = h('div', 'dwv__paper');
     var say = h('p', 'dwv__say'); say.setAttribute('aria-live', 'polite');
     root.appendChild(bar); root.appendChild(paper); root.appendChild(say);

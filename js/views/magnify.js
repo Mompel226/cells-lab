@@ -189,6 +189,8 @@
         modes.appendChild(b);
       });
       root.insertBefore(modes, root.firstChild);
+      /* the picture's buttons, clearly buttons, the same in every lab (labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B) */
+      if (global.PicButtons) global.PicButtons.mark(modes);
       card = h('div', 'mc');
       card.innerHTML = '<div class="mc__box"><svg class="mc__svg" viewBox="0 0 600 600" role="img" aria-label="Figure 1, a micrograph of a Paramecium lying at an angle, with its large nucleus labelled and a 50 µm scale bar, printed as on an exam page, and a clear ruler in millimetres that you can drag and turn."></svg></div>' +
         '<div class="vbar mc__ctl"><span class="mc__k">Ruler</span>' +

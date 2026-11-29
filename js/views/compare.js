@@ -42,6 +42,8 @@
       b.addEventListener('click', function () { mode = m[0]; paint(); });
       bar.appendChild(b); return [m[0], b];
     });
+    /* the picture's buttons, clearly buttons, the same in every lab (labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B) */
+    if (modeB.length > 1 && global.PicButtons) global.PicButtons.mark(bar);
     var chips = h('div', 'cmp__chips');
     chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Choose a part');
     var stage = h('div', 'cmp__stage');

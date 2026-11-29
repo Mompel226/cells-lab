@@ -43,6 +43,8 @@
       b.addEventListener('click', function () { k = j; paint(); ctx.pick('step' + (j + 1), { stay: true }); });
       bar.appendChild(b); return b;
     });
+    /* the picture's buttons, clearly buttons, the same in every lab (labs-shared/picbuttons; Daniel, 28 Nov 2026, his choice B) */
+    if (global.PicButtons) global.PicButtons.mark(bar);
 
     function paint() {
       var s = spec.steps[k], spanUm = s.mm * 1000, upu = W / spanUm;   /* svg units per µm */
