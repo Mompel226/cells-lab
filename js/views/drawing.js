@@ -1,5 +1,7 @@
 /* ============================================================
-   views/drawing.js — station 11's picture: four pencil drawings of pondweed leaf cells at ×400 (25 Oct 2026).
+   views/drawing.js — station 11's picture. First, from the microscope to a drawing, one mark at a time, on a photograph
+   (js/views/micro.js, 30 Nov 2026; the months in which it shows: LabYear there); then four pencil drawings of pondweed
+   leaf cells at ×400 (25 Oct 2026), described here.
 
    Drawing D follows every rule of Daniel's Year 9 rubric and of the 0610 schemes: several cells, each touching the
    cells next to it; one clear, unbroken line for each edge, no shading; each cell wall drawn as two lines (a band);
@@ -9,7 +11,6 @@
      A  sketchy lines with gaps · shading · arrowheads on the label lines
      B  cells drawn apart, with gaps · two cells drawn over each other · each wall one thin line
      C  two label lines that cross · a label line that stops short · no magnification
-   Never onion (memory never-do-the-assessment): these are pondweed cells, and nothing here is the Year 9 product.
    The view shows D, and a sentence opened in the text rings the part of D it is about. The questions show A, B and C
    themselves ('pencil#A' …), so a phone shows the drawing beside its question.
 
@@ -56,7 +57,8 @@
     var out = [];
     for (var x = c.x + 12 + r() * 6; x < c.x + c.w - 12; x += 17 + r() * 5) {
       out.push([x, c.y + 8 + r() * 2.5]);
-      out.push([x + 6, c.y + c.h - 8 - r() * 2.5]);
+      var by = c.y + c.h - 8 - r() * 2.5;
+      if (x + 6 < c.x + c.w - 9) out.push([x + 6, by]);   /* never over the wall */
     }
     return out;
   }
@@ -67,11 +69,14 @@
   function labelPoints(cs) {
     var c0 = cs[0], c2 = cs.filter(function (c) { return c.r === 1 && c.i === 1; })[0], nC = cs.filter(function (c) { return c.r === 3 && c.i === 0; })[0], cy = cs.filter(function (c) { return c.r === 4 && c.i === 1; })[0];
     var nu = nucleusOf(nC, 0.62);
+    /* the last chloroplast of that cell's upper row, drawn from the same random numbers as drawing() */
+    var rc = rng(11), chl = null;
+    cs.some(function (c) { var list = chloro(c, rc); if (c !== c2) return false; list.forEach(function (p) { if (p[1] < c.y + c.h / 2 && (!chl || p[0] > chl[0])) chl = p; }); return true; });
     return [
       ['cell wall', ROWS[0][2] + T, Y0 + 26],
-      ['chloroplast', c2.x + c2.w - 30, c2.y + 8],
+      ['chloroplast', chl[0] + 3, chl[1]],
       ['nucleus', nu[0] + 13, nu[1]],
-      ['cytoplasm', cy.x + cy.w - 3, cy.y + cy.h - 15]
+      ['cytoplasm', cy.x + cy.w - 52, cy.y + cy.h / 2]
     ];
   }
 
@@ -152,6 +157,10 @@
     mag: [200, Y0 + 6 * RH + 76, 190, 52]
   };
 
+  /* a card of the text, and the ring of drawing D that shows it */
+  var RING_OF = { outline: 'lines', size: 'cells', labels: 'labels', detail1: 'cells', detail2: 'cells', wall: 'wall', mag: 'mag' };
+  var CREDIT = 'Drawings: made for this lab, of pondweed leaf cells at ×400';
+
   function svgOf(which, extra, cls) {
     return '<svg class="dw-svg ' + (cls || '') + '" viewBox="0 0 600 640" role="img" aria-label="' + (which === 'D' ? 'Drawing D: a biological drawing of pondweed leaf cells that follows every rule.' :
       'Drawing ' + which + ': a drawing of pondweed leaf cells that breaks three rules.') + '">' + drawing(which) + (extra || '') + '</svg>';
@@ -159,6 +168,29 @@
 
   function make(spec, ctx) {
     var root = h('div', 'dwv');
+    /* the two pictures of this station: the photograph, with its drawing; the four drawings */
+    var mode = global.MicroDraw && global.LabYear && global.LabYear.open() ? 'micro' : 'four', micro = null;
+    var swap = h('div', 'vbar dwv__bar dwv__swap'), four = h('div', 'dwv__four');
+    var swaps = [['micro', 'From the microscope'], ['four', 'Drawings A to D']].map(function (m) {
+      var b = h('button', 'cellv__mode', m[1]); b.type = 'button';
+      b.addEventListener('click', function () { turn(m[0]); });
+      swap.appendChild(b); return b;
+    });
+    if (global.PicButtons) global.PicButtons.mark(swap);
+    function turn(m) {
+      var open = !!(global.MicroDraw && global.LabYear && global.LabYear.open()), was = mode;
+      mode = open ? m : 'four';
+      swap.hidden = !open;
+      if (mode === 'micro' && !micro) {
+        micro = global.MicroDraw.make({ pick: ctx.pick, caption: function () { if (mode === 'micro' && micro) tell(); } });
+        root.insertBefore(micro.el, four);
+      }
+      if (micro) { micro.el.hidden = mode !== 'micro'; if (mode !== 'micro') micro.stop(); }
+      four.hidden = mode === 'micro';
+      swaps.forEach(function (b, i) { b.setAttribute('aria-pressed', (i === 0) === (mode === 'micro') ? 'true' : 'false'); });
+      if (mode !== 'micro') paint(); else { if (was !== mode) micro.paint(); tell(); }
+    }
+    function tell() { api.say = micro.say; api.note = micro.note; api.credit = micro.credit; ctx.caption(); }
     var bar = h('div', 'vbar dwv__bar', '<span class="dwv__k">Drawing</span>');
     var cur = 'D', ring = null;
     var btns = ['A', 'B', 'C', 'D'].map(function (w) {
@@ -172,28 +204,34 @@
     if (global.PicButtons) global.PicButtons.mark(bar, { ask: false, tick: false });
     var paper = h('div', 'dwv__paper');
     var say = h('p', 'dwv__say'); say.setAttribute('aria-live', 'polite');
-    root.appendChild(bar); root.appendChild(paper); root.appendChild(say);
+    [bar, paper, say].forEach(function (e) { four.appendChild(e); });
+    root.appendChild(swap); root.appendChild(four);
     function paint() {
       var rg = ring && cur === 'D' ? '<ellipse class="drw__ring" cx="' + RINGS[ring][0] + '" cy="' + RINGS[ring][1] + '" rx="' + RINGS[ring][2] + '" ry="' + RINGS[ring][3] + '"/>' : '';
       paper.innerHTML = svgOf(cur, rg);
       btns.forEach(function (b, i) { b.setAttribute('aria-pressed', 'ABCD'[i] === cur ? 'true' : 'false'); });
       say.innerHTML = cur === 'D' ? '<b>Drawing D follows every rule.</b> Several cells, each touching the next; one clear line for each edge; each wall a band of two lines; ruled labels; the magnification used, the actual length of one cell and a scale bar.'
         : '<b>Drawing ' + cur + ' breaks three rules.</b> Compare it with drawing D. Which three? The Practise tab asks.';
-      api.say = cur === 'D' ? 'Drawing D: pondweed leaf cells drawn by every rule' : 'Drawing ' + cur + ': pondweed leaf cells, with three mistakes';
+      api.say = cur === 'D' ? 'Drawing D follows every rule: pondweed leaf cells' : 'Drawing ' + cur + ': pondweed leaf cells, with three mistakes';
+      api.credit = CREDIT;
       api.note = say.innerHTML;   /* on a laptop the sentence under the drawing waits under the caption's i (css/cells.css) */
       ctx.caption();
     }
     var api = {
-      el: root, say: '', credit: 'Drawings: made for this lab, of pondweed leaf cells at ×400',
-      labels: { cells: 'the cells', lines: 'the lines', wall: 'the cell walls', labels: 'the labels', mag: 'the magnification' },
+      el: root, say: '', credit: CREDIT,
+      labels: { look: 'the photograph', outline: 'Outline', size: 'Size', labels: 'Labels', detail1: 'Detail 1', detail2: 'Detail 2', change: 'another specimen', wall: 'the cell walls', mag: 'the magnification', mine: 'the finished drawing' },
       focus: function (part) {
         var p = [].concat(part || [])[0];
-        if (RINGS[p]) { cur = 'D'; ring = p; } else ring = null;
+        if (p && p !== 'mag' && global.LabYear && global.LabYear.open() && global.MicroDraw) { turn('micro'); micro.show(p); return; }
+        if (!p && mode === 'micro') { turn('micro'); return; }
+        if (p) turn('four');
+        if (RINGS[RING_OF[p]]) { cur = 'D'; ring = RING_OF[p]; } else ring = null;
         paint();
       },
-      stop: function () {}
+      stop: function () { if (micro) micro.stop(); }
     };
-    paint();
+    document.addEventListener('labyear', function () { turn(global.LabYear.open() ? 'micro' : 'four'); });
+    turn(mode);
     return api;
   }
   global.Views.add('drawing', make);

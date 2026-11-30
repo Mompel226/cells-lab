@@ -33,7 +33,8 @@ the answer.
 | 🔭 **A microscope you work** | its fifteen parts named on a drawing of the school's own microscope (a lamp in the base with a light switch, and one double knob: coarse the wide part, fine the small part), with a quiz on their names and jobs; light the lamp, then focus a pondweed leaf step by step from ×40 to ×400: always the lowest power first, the coarse adjustment knob only until colour shows (move the slide by hand to find the specimen), then the fine adjustment knob only; the microscope refuses a wrong move with a red warning and a beep; follow the light from the lamp to the eye |
 | 📏 **Sizes you can see** | a cell that grows on a slider while its actual size never changes; a micrograph printed as on an exam page, with a scale bar, a Paramecium and its nucleus each at an angle, and a clear ruler to drag and turn; a ruler that zooms from 1 mm to 5 µm, with real tissue, a mitochondrion and bacteria on it at their true scale |
 | 🧫 **Each cell seen three ways** | the drawing, the light microscope and the electron microscope: a part you cannot see with one opens the one that shows it, and says why |
-| ✏️ **Drawing and measuring, never the report** | the rules of a biological drawing: one drawing that follows them all and three that each break three; a clear ruler on the slide at ×100 and the cells counted across 1 mm, on a pondweed leaf: the lab never shows the specimen of the assessed practical |
+| ✏️ **From the microscope to a drawing** | a photograph taken by students through a school microscope, and a drawing traced from it: press Outline, Size, Labels, Detail 1 and Detail 2 to see each mark earned and lost, and lay the photograph under the drawing to compare; then mark your own drawing out of five (from December to July; from August to November for signed-in Years 10 and 11). Four more drawings of pondweed: one follows every rule and three each break three |
+| 🧮 **Measuring a cell** | a clear ruler on the slide at ×100 and the cells counted across 1 mm, on a pondweed leaf |
 | 📖 **A shared glossary** | one wording per term, the same in every lab; press 한국어, 中文 or 日本語 to see each word's name in Korean, Chinese or Japanese (the definitions stay in English) |
 
 > [!NOTE]
@@ -58,7 +59,8 @@ The **← Foundations** button goes back up.
 Image Library, Mikael Häggström, the NIAID and Dartmouth College, the HeLa cell from Janelia's OpenOrganelle, and the
 woman's body from the HuBMAP Human Reference Atlas. The three cell drawings are domdomegg's (CC BY 4.0), with the
 ribosomes added. The microscope, the pondweed leaf, the four pencil drawings and the printed micrograph are drawn for
-the lab from measured numbers, so a length read on the screen is the length the questions expect. Every label is placed on its part from the picture itself; each label line is one straight, level
+the lab from measured numbers, so a length read on the screen is the length the questions expect. The drawing of the
+students' photograph is traced from it: the cell membrane is drawn only where it can be seen away from the cell wall. Every label is placed on its part from the picture itself; each label line is one straight, level
 line on every screen, from a small phone to a wide monitor, and no two lines cross.
 
 **Why the right answers are not in the page.** Each question carries a *scrambled fingerprint* of

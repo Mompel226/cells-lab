@@ -254,6 +254,9 @@ svg .lb__lead,svg .lb__halo{vector-effect:non-scaling-stroke}
   .platecol[data-kind="scopeuse"] .suse__fov,.platecol[data-kind="scopeuse"] .suse__loupe{flex:none;aspect-ratio:1}
   .platecol[data-kind="drawing"] .dwv__paper{flex:none}
   .platecol[data-kind="drawing"] .dw-svg{height:auto}
+  .platecol[data-kind="drawing"] .mi__stage{flex:none;flex-direction:column;align-items:center;gap:8px}
+  .platecol[data-kind="drawing"] .mi__see{position:static}
+  .platecol[data-kind="drawing"] .mi__svg{height:auto}
   .platecol[data-kind="measure"] .meas2__box{flex:none}
   .platecol[data-kind="measure"] .meas2__svg{height:auto;aspect-ratio:1}
   .platecol[data-kind="magnify"] .mc__box{flex:none}
@@ -710,6 +713,79 @@ html[data-lab-tab="do"] .sparts__hits,html[data-lab-tab="do"] .sparts__labs{disp
 .dw-bar{stroke:var(--pencil);stroke-width:3}
 .dwv__say{margin:0;font-size:13.5px;line-height:1.45;text-align:center;color:var(--col-ink);min-height:3em}
 
+/* station 11's first picture: from the microscope to a drawing, one mark at a time (js/views/micro.js, 30 Nov 2026). The sheet of
+   paper is the same in both versions (--paper-sheet), so are the five marks' colours, which are those of Daniel's slides. */
+:root{ --mk-o:#0F766E; --mk-s:#1D4ED8; --mk-l:#BE185D; --mk-d1:#C2410C; --mk-d2:#8A5A0E }
+.dwv__four{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.dwv__four[hidden],.dwv__swap[hidden],.mi[hidden]{display:none}
+.mi{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.mi__bar,.mi__row{flex:none;justify-content:center;align-items:center;flex-wrap:wrap}
+.mi__row{min-height:33px}   /* the picture keeps its size from step to step */
+.mi__k{font-size:12.5px;font-weight:700;color:var(--col-ink)}
+.mi__k2{margin-left:10px}
+.mi__stage{position:relative;flex:1;min-height:0;display:flex}
+.mi__svg{flex:1;min-width:0;width:100%;height:100%;display:block}
+.mi-photo{transition:opacity .7s}
+.mi__see{position:absolute;left:10px;bottom:10px;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;
+  border:2px solid var(--accent);background:var(--col-card);color:var(--accent)}
+.mi__see[aria-pressed="true"]{background:var(--accent);color:var(--on-ink)}
+.mi__see:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mi__see[hidden]{display:none}
+.mi-v--ok{color:var(--accent)} .mi-v--no{color:var(--bad)}
+/* the five marks' lines, in the drawing's own units, at a steady width on screen */
+.mi-dyn *{vector-effect:non-scaling-stroke}
+.mi-pen,.mi-field,.mi-sketch,.mi-apart,.mi-d1,.mi-ghost,.mi-l,.mi-lk,.mi-lead,.mi-halo,.mi-lit,.mi-space,.mi-empty,.mi-tr1,.mi-tr2,.mi-tr3{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mi-field{stroke:var(--pencil);stroke-width:1;opacity:.6;stroke-dasharray:3 4}   /* the edge of the field of view: never like a cell wall */
+.mi-pen{stroke:var(--pencil);stroke-width:1.5}
+.mi-pen--small{stroke-width:1.1}
+.mi-pale{stroke:#8C939B;stroke-width:1.2}
+.mi-o{stroke:var(--mk-o);stroke-width:2}
+.mi-o2{stroke:var(--mk-d2);stroke-width:2.2}
+.mi-sketch{stroke:var(--pencil);stroke-width:1.1;opacity:.85}
+.mi-sketchfill{fill:var(--pencil);fill-opacity:.72;stroke:var(--pencil)}
+.mi-hatch{fill:none;stroke:var(--pencil);stroke-width:1;opacity:.5}
+.mi-space{stroke:var(--mk-s);stroke-width:3}
+.mi-empty{stroke:var(--mk-s);stroke-width:1.6;stroke-dasharray:7 6}
+.mi-emptyt{font-family:var(--font);font-weight:700;fill:var(--mk-s)}
+.mi-l{stroke:var(--mk-l);stroke-width:1.8;stroke-linecap:butt}
+.mi-lt,.mi-hand-t{font-family:var(--font);font-weight:600;fill:var(--mk-l)}
+.mi-hand-t{font-style:italic;font-weight:500}
+.mi-lk{stroke:var(--pencil);stroke-width:1.5;stroke-linecap:butt}
+.mi-ltk{font-family:var(--font);font-weight:500;fill:var(--pencil)}
+.mi-d1{stroke:var(--mk-d1);stroke-width:2;fill:var(--mk-d1);fill-opacity:.2}
+.mi-ghost{stroke:var(--mk-d1);stroke-width:1.3;stroke-dasharray:3 3}
+.mi-d2{fill:var(--mk-d2);fill-opacity:.2;stroke:none}
+.mi-apart{stroke:var(--mk-d2);stroke-width:1.7}
+.mi-band{fill:var(--mk-o);fill-opacity:.42}
+.mi-halo{stroke:rgba(255,255,255,.9);stroke-width:6}
+.mi-lit{stroke:#0B2FBF;stroke-width:2.6}
+.mi-lead{stroke:#0B2FBF;stroke-width:2;stroke-linecap:butt}
+.mi-leadhalo{stroke:rgba(255,255,255,.9);stroke-width:5;stroke-linecap:butt}
+.mi-none{display:none}
+.mi-lab{font-family:var(--font);font-weight:700;fill:#0B2FBF}
+.mi-dyn.is-onphoto .mi-pen,.mi-dyn.is-onphoto .mi-d1,.mi-dyn.is-onphoto .mi-l,.mi-dyn.is-onphoto .mi-lk,.mi-dyn.is-onphoto .mi-ghost{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.mi-dyn.is-onphoto .mi-pale{stroke:var(--pencil)}
+.mi-tr1,.mi-tr2,.mi-tr3{stroke:#fff;stroke-width:2.6}
+.mi-tr1,.mi-tr2{stroke-dasharray:1;stroke-dashoffset:1;animation:mi-tr 1.7s ease-in-out forwards}
+.mi-tr2{animation-delay:1.7s;animation-duration:.8s}
+.mi-tr3{opacity:0;animation:mi-in .5s 2.5s forwards}
+@keyframes mi-tr{to{stroke-dashoffset:0}}
+@keyframes mi-in{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .mi-photo{transition:none} .mi-tr1,.mi-tr2{animation:none;stroke-dashoffset:0} .mi-tr3{animation:none;opacity:1} }
+/* the cards that belong to the photograph, in the months in which it is not shown (js/views/micro.js LabYear) */
+html.drawing-closed [data-group~="look"],html.drawing-closed [data-group~="mine"]{display:none}
+[data-group~="change"] .ctable tbody th{white-space:normal;min-width:7em}
+/* Mark your own drawing */
+.mine__list{display:grid;gap:6px;margin-top:8px}
+.mine__r{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:7px 10px;border:1px solid var(--edge);border-radius:var(--r);background:var(--card)}
+.mine__t{min-width:0;font-size:14.5px;line-height:1.4}
+.mine__b{display:flex;gap:6px;flex:none}
+.mine__k{font:inherit;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:var(--r-pill);border:1.5px solid var(--edge);background:var(--card-2);color:var(--ink);cursor:pointer}
+.mine__k[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-ink)}
+.mine__k:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mine__out{margin:10px 0 0;font-size:15px;line-height:1.5}
+@media (max-width:540px){ .mine__r{flex-direction:column;align-items:flex-start} }
+
 /* ---------- station 12: a ruler on the slide at ×100 (js/views/measure.js, 25 Oct 2026) ---------- */
 .meas2{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:8px 10px 10px}
 .meas2__box{flex:1;min-height:0}
@@ -767,6 +843,7 @@ html[data-lab-tab="do"] .meas2__eq{display:none}
   .stage:has(> .platecol[data-station="bacterium"]){--pr:1.18;--pf:214px}
   .stage:has(> .platecol[data-station="units"]){--pr:1.61;--pf:262px}
   .stage:has(> .platecol[data-station="compare"]){--pr:1.5;--pf:300px}
+  html:not(.drawing-closed) .stage:has(> .platecol[data-station="drawing"]){--pr:1.36;--pf:290px}   /* the drawing with its names at both sides, its two rows of buttons above it and one under it */
   .stage:has(> .platecol[data-station="microscope"]){--pr:1.6;--pf:346px}   /* three pictures in a row, its switches under them */
   .stage:has(> .platecol[data-station="magnification"]){--pr:1.5;--pf:436px}   /* the picture above its calculator */
   /* the tool row takes no line while it holds no button (its fold is a phone's) */

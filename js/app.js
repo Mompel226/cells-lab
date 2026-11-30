@@ -287,7 +287,7 @@
      sync and on Reset: rebuilding there would throw away a half-finished experiment because the
      student looked up a word. */
   var SIM_NOT = { photo: 1, figure: 1, video: 1, watch: 1, finder: 1, table: 1, curio: 1, sound: 1, tasklist: 1, reportlinks: 1, labelphoto: 1,
-                  lightpath: 1 };   /* Follow the light drives the station's own picture: it must never cover it */   /* pictures, recordings, stories and lists are not simulations to try beside the questions */
+                  lightpath: 1, markmine: 1 };   /* Follow the light drives the station's own picture: it must never cover it */   /* pictures, recordings, stories and lists are not simulations to try beside the questions */
   var simView = null, simOpen = {}, simPick = {},
       simWide = window.matchMedia ? window.matchMedia('(min-width: 1001px)') : { matches: true, addEventListener: function () {} };
 
@@ -1374,6 +1374,8 @@
         if (window.LabHomework) window.LabHomework.take(j && j.ok ? j.homework : null, signIn && signIn.email);
         /* the teacher's accommodation for this pupil (8 Oct 2026): help after a second wrong try (engine.js LabHelp) */
         if (window.LabHelp) window.LabHelp.set(!!(j && j.ok && j.acc), signIn && signIn.email);
+        /* the pupil's own year (js/views/micro.js LabYear: what shows from August to November) */
+        if (window.LabYear) window.LabYear.set(j && j.ok ? j.year : 0, signIn && signIn.email);
       })
       .catch(function () {})
       .then(function () { if (then && still()) then(); });
