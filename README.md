@@ -36,6 +36,8 @@ the answer.
 | ✏️ **From the microscope to a drawing** | a photograph taken by students through a school microscope, and a drawing traced from it: press Outline, Size, Labels, Detail 1 and Detail 2 to see each mark earned and lost, and lay the photograph under the drawing to compare; then mark your own drawing out of five (from December to July; from August to November for signed-in Years 10 and 11). Four more drawings of pondweed: one follows every rule and three each break three |
 | 🧮 **Measuring a cell** | a clear ruler on the slide at ×100 and the cells counted across 1 mm, on a pondweed leaf |
 | 📖 **A shared glossary** | one wording per term, the same in every lab; press 한국어, 中文 or 日本語 to see each word's name in Korean, Chinese or Japanese (the definitions stay in English) |
+| 🎓 **IB and beyond, your choice** | a switch at the top of every station's Learn tab, *Show IB and beyond the syllabus*: on the first time a pupil opens the lab; turned off, it hides the IB lines and the ideas beyond the IGCSE syllabus, and the lab remembers the choice |
+| ✏️ **Typed answers** | hyphens and spaces do not count (*semi-permeable* = *semipermeable*); the right word with another ending or a small spelling slip counts as right, shown in amber with a short note so the pupil puts it right; a word that could be another term is never accepted by its sound |
 
 > [!NOTE]
 > **The right answers are stored only as scrambled fingerprints.** The lab can tell a student they
