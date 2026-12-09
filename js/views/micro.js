@@ -246,7 +246,8 @@
       var withLabels = st.step === 'labels' || st.step === 'mine' || st.step === 'wall' || (st.step === 'look' && st.lit);
       var need = !phone || withLabels, pad = 26, f = 34, L = 0, R = 0;
       for (var i = 0; i < 4; i++) {
-        L = need ? f * .56 * 13 + 46 : pad; R = need ? f * .56 * 9 + 46 : pad;
+        /* .7 of a font (about 10 px) more on each side: "cell membrane" had ended 5 px from the paper's edge (tools/edge-names.mjs, 9 Dec 2026) */
+        L = need ? f * .56 * 13 + 46 + f * .7 : pad; R = need ? f * .56 * 9 + 46 + f * .7 : pad;
         var ppu = phone ? w / (1000 + L + R) : Math.min(w / (1000 + L + R), hh / (1000 + 2 * pad));
         f = (phone ? 13 : 15) / ppu;
       }

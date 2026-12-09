@@ -113,6 +113,7 @@
         f = 13 / ppu;
       }
       var L0 = wl ? f * 0.56 * wl + 26 : 0, R0 = wr ? f * 0.56 * wr + 26 : 0;
+      pad = Math.max(pad, f * 0.75);   /* about 10 px of frame round the picture and its names on any screen (a phone's 8 units were 3 px; tools/edge-names.mjs, 9 Dec 2026) */
       svg.setAttribute('viewBox', (-L0 - pad).toFixed(1) + ' ' + (-pad) + ' ' + (st.w + L0 + R0 + 2 * pad).toFixed(1) + ' ' + (st.h + 2 * pad));
       pic.setAttribute('width', st.w); pic.setAttribute('height', st.h);
       if (b) {
